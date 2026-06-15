@@ -1,0 +1,60 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int role;
+    cout << "=== CITYMART SYSTEM ===\n";
+    cout << "1. Cashier\n2. Manager\nEnter choice: ";
+    cin >> role;
+    //cashier
+    if (role == 1) {
+
+        int i = 1;
+        double price, total = 0;
+
+        cout << "\n--- CASHIER ---\n";
+
+        while (i == 1) {
+            cout << "Enter item price (0 to stop): ";
+            cin >> price;
+
+            if (price == 0) {
+                i = 0;
+            }
+            else {
+                total = total + price;
+            }
+        }
+
+        cout << "Total Bill = " << total << endl;
+    }
+
+    //  MANAGER
+    else if (role == 2) {
+
+        int choice;
+        cout << "\n--- MANAGER ---\n";
+        cout << "1. Inventory\n2. Exit\n";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Inventory: Food, Electronics, Clothing\n";
+                break;
+
+            case 2:
+                cout << "Exit\n";
+                break;
+
+            default:
+                cout << "Invalid\n";
+        }
+    }
+
+    else {
+        cout << "Wrong input\n";
+    }
+
+    return 0;
+}
